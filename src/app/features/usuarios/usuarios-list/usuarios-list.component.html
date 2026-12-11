@@ -1,0 +1,58 @@
+<div class="page">
+  <div class="page__header">
+    <div>
+      <h2 class="page-title">Usuarios</h2>
+      <p class="page-subtitle">Administración de usuarios del sistema</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__header">
+      <span class="card__count">{{ usuarios().length }} usuarios</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width:30%">Usuario</th>
+            <th style="width:30%">Email</th>
+            <th style="width:20%">Nombre</th>
+            <th style="width:20%">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (cargando()) {
+            <tr><td colspan="4" class="table__empty"><p>Cargando...</p></td></tr>
+          } @else {
+            @for (usuario of usuarios(); track usuario.id) {
+              <tr>
+                <td data-label="Usuario">
+                  <div class="cell-user">
+                    <div class="cell-user__avatar">{{ usuario.username.charAt(0).toUpperCase() }}</div>
+                    <div class="cell-user__name">{{ usuario.username }}</div>
+                  </div>
+                </td>
+                <td data-label="Email">{{ usuario.email }}</td>
+                <td data-label="Nombre">{{ usuario.nombre }}</td>
+                <td data-label="Estado">
+                  @if (usuario.activo) {
+                    <span class="status-badge status-badge--active"><span class="status-badge__dot"></span>Activo</span>
+                  } @else {
+                    <span class="status-badge status-badge--inactive"><span class="status-badge__dot"></span>Inactivo</span>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="table__empty">
+                  <i class="pi pi-users table__empty-icon"></i>
+                  <p>No hay usuarios registrados</p>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

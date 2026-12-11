@@ -1,0 +1,10 @@
+# Imagen de desarrollo local: el codigo se monta como volumen desde
+# docker-compose.yml (ver raiz del proyecto) - solo trae Node para correr
+# "ng serve" sin instalar Angular CLI/Node en Windows.
+FROM node:24-alpine
+WORKDIR /app
+EXPOSE 4200
+# CHOKIDAR_USEPOLLING: el watch de archivos por defecto no siempre detecta
+# cambios en un bind mount de Windows dentro de Docker Desktop.
+ENV CHOKIDAR_USEPOLLING=true
+CMD ["sh", "-c", "npm install && npm start -- --host 0.0.0.0"]

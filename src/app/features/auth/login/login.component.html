@@ -1,0 +1,88 @@
+<div class="login">
+
+  <!-- Panel izquierdo -->
+  <div class="login__left">
+    <div class="login__left-inner">
+      <div class="brand">
+        <div class="brand__icon"><i class="pi pi-code"></i></div>
+        <span class="brand__name">springboot-implement</span>
+      </div>
+
+      <div class="hero">
+        <h1 class="hero__title">BIENVENIDO</h1>
+        <p class="hero__sub">PROYECTO DE ESTUDIO</p>
+        <p class="hero__desc">
+          Spring Boot + Angular + Postgres, con arquitectura hexagonal en el
+          backend y el mismo patrón puerto/adaptador en el frontend.
+        </p>
+        <div class="features">
+          <div class="feature"><i class="pi pi-lock"></i><span>JWT en cookie HttpOnly</span></div>
+          <div class="feature"><i class="pi pi-sitemap"></i><span>Arquitectura hexagonal</span></div>
+          <div class="feature"><i class="pi pi-shield"></i><span>Password con BCrypt</span></div>
+        </div>
+      </div>
+
+      <div class="left-footer">
+        <i class="pi pi-github"></i>
+        <span>Spring Boot 4.2 · Angular 22</span>
+      </div>
+    </div>
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+  </div>
+
+  <!-- Panel derecho -->
+  <div class="login__right">
+    <div class="form-card">
+      <div class="form-card__header">
+        <div class="form-card__avatar"><i class="pi pi-user"></i></div>
+        <h2 class="form-card__title">Iniciar sesión</h2>
+        <p class="form-card__sub">Ingresa tus credenciales para acceder.</p>
+      </div>
+
+      @if (error()) {
+        <div class="alert-error">
+          <i class="pi pi-exclamation-triangle"></i>
+          <span>{{ error() }}</span>
+        </div>
+      }
+
+      <form (ngSubmit)="onSubmit()" class="form">
+        <div class="field" [class.field--focus]="focusUsername">
+          <label class="field__label">Usuario</label>
+          <div class="field__wrap">
+            <i class="pi pi-user field__icon"></i>
+            <input type="text" [(ngModel)]="username" name="username" required
+                   class="field__input" placeholder="admin" autocomplete="username"
+                   (focus)="focusUsername = true" (blur)="focusUsername = false" />
+          </div>
+        </div>
+
+        <div class="field" [class.field--focus]="focusPass">
+          <label class="field__label">Contraseña</label>
+          <div class="field__wrap">
+            <i class="pi pi-lock field__icon"></i>
+            <input [type]="showPass ? 'text' : 'password'" [(ngModel)]="password"
+                   name="password" required minlength="6" class="field__input"
+                   placeholder="••••••••" autocomplete="current-password"
+                   (focus)="focusPass = true" (blur)="focusPass = false" />
+            <button type="button" class="field__eye" (click)="showPass = !showPass">
+              <i [class]="showPass ? 'pi pi-eye-slash' : 'pi pi-eye'"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner"></span> Verificando...
+          } @else {
+            <i class="pi pi-sign-in"></i> Iniciar sesión
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>

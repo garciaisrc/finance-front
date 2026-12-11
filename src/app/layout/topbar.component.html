@@ -1,0 +1,23 @@
+<header class="topbar">
+  <div class="topbar__left">
+    <button class="topbar__menu-btn" (click)="ui.toggleSidebar()" aria-label="Abrir menú">
+      <i class="pi pi-bars"></i>
+    </button>
+    <div class="topbar__titles">
+      <h1 class="topbar__title">springboot-implement</h1>
+      <span class="topbar__subtitle">Panel de administración</span>
+    </div>
+  </div>
+  <div class="topbar__right">
+    <div class="topbar__user">
+      <div class="topbar__avatar">{{ initials() }}</div>
+      <div class="topbar__user-info">
+        <span class="topbar__name">{{ auth.user()?.nombre }}</span>
+        <span class="topbar__role">{{ '@' + auth.user()?.username }}</span>
+      </div>
+    </div>
+    <button class="topbar__logout" (click)="logout()">
+      <i class="pi pi-sign-out"></i> <span>Salir</span>
+    </button>
+  </div>
+</header>

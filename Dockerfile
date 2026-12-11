@@ -1,0 +1,13 @@
+# Imagen de produccion (servidor remoto) - build estatico servido por
+# nginx:alpine, nunca "ng serve" ahi (ver skill deployment-constraints).
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build -- --configuration production
+
+FROM nginx:alpine
+COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80

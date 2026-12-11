@@ -1,0 +1,88 @@
+/* Estilos compartidos para páginas de listado - mismo patrón de
+   C:\fullstack\frontend\src\app\shared\table-module.css, subconjunto que
+   usan las páginas de este proyecto (sin modales/tabs que no existen aquí). */
+.page { animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.page__header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px; }
+.page__actions { display:flex; gap:10px; align-items:center; }
+.page-title { font-size:22px; font-weight:800; color:var(--text); letter-spacing:-.02em; }
+.page-subtitle { font-size:13px; color:var(--text2); margin-top:4px; }
+
+.card { background:var(--panel); border-radius:14px; box-shadow:var(--shadow-sm); overflow:hidden; border:1px solid var(--border); }
+.card__header { padding:14px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.card__count { font-size:12px; color:var(--text2); font-weight:500; }
+
+.table-wrap { overflow-x:auto; }
+.table { width:100%; border-collapse:collapse; min-width:600px; }
+.table thead tr { background:#f8fafc; }
+.table th { text-align:left; padding:13px 16px; font-size:11px; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:.6px; border-bottom:1px solid var(--border); white-space:nowrap; }
+.table td { padding:12px 16px; font-size:13px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
+.table tbody tr { transition:background .15s; }
+.table tbody tr:hover { background:#f8fafc; }
+.table tbody tr:last-child td { border-bottom:none; }
+
+.status-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.status-badge__dot { width:7px; height:7px; border-radius:50%; }
+.status-badge--active { background:rgba(5,150,105,.08); color:#059669; }
+.status-badge--active .status-badge__dot { background:#059669; }
+.status-badge--inactive { background:rgba(255,61,113,.08); color:var(--danger); }
+.status-badge--inactive .status-badge__dot { background:var(--danger); }
+
+.cell-user { display:flex; align-items:center; gap:10px; }
+.cell-user__avatar { width:34px; height:34px; border-radius:50%; flex-shrink:0; background:linear-gradient(135deg,#dbeafe,#bfdbfe); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#3b82f6; }
+.cell-user__name { font-size:13px; font-weight:600; color:var(--text); }
+.cell-user__sub { font-size:11px; color:var(--text3); margin-top:1px; }
+
+.table__empty { text-align:center; padding:60px 20px !important; }
+.table__empty-icon { font-size:36px; color:var(--border); display:block; margin-bottom:12px; }
+.table__empty p { font-size:14px; font-weight:600; color:var(--text2); margin-bottom:4px; }
+.table__empty span { font-size:12px; color:var(--text3); }
+
+/* Responsive: móvil — tabla como tarjetas */
+@media (max-width: 640px) {
+  .page__header { flex-direction:column; gap:12px; }
+  .page__actions { width:100%; }
+  .page__actions .btn { flex:1; justify-content:center; }
+  .page-title { font-size:18px; }
+
+  .card__header { flex-direction:column; align-items:flex-start; gap:6px; }
+
+  .table-wrap { overflow-x:unset; }
+  .table, .table tbody, .table tr, .table td { display:block; width:100%; }
+  .table thead { display:none; }
+  .table { min-width:unset; border-collapse:unset; }
+
+  .table tbody tr {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:10px;
+    padding:14px 16px;
+    box-shadow:var(--shadow-sm);
+  }
+  .table tbody tr:hover { background:var(--panel); }
+
+  .table td {
+    padding:5px 0;
+    border-bottom:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    font-size:13px;
+    min-height:28px;
+  }
+  .table td::before {
+    content:attr(data-label);
+    font-size:10px;
+    font-weight:700;
+    color:var(--text3);
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    white-space:nowrap;
+    flex-shrink:0;
+    min-width:80px;
+  }
+
+  .table__empty { padding:40px 16px !important; }
+}
